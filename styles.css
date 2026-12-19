@@ -335,6 +335,11 @@ main {
 }
 
 /* Two-Column Build Notes + Projects */
+#notes,
+#projects {
+  scroll-margin-top: 84px;
+}
+
 .two-col-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -1134,6 +1139,11 @@ main {
 
   .site-nav {
     gap: 14px;
+  }
+
+  #notes,
+  #projects {
+    scroll-margin-top: 112px;
   }
 
   .nav-sep {
