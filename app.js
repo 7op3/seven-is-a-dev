@@ -446,15 +446,23 @@ navLinks.forEach((link) => {
   });
 });
 
+const pageLandmarks = Array.from(document.querySelectorAll('body > header, body > main, body > footer'));
+
 function openLightbox() {
   lightboxEl.hidden = false;
   document.body.style.overflow = 'hidden';
+  pageLandmarks.forEach((el) => {
+    el.inert = true;
+  });
   lightboxCloseBtn.focus();
 }
 
 function closeLightbox() {
   lightboxEl.hidden = true;
   document.body.style.overflow = '';
+  pageLandmarks.forEach((el) => {
+    el.inert = false;
+  });
   lightboxOpenBtn.focus();
 }
 
@@ -465,6 +473,11 @@ lightboxEl.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (!lightboxEl.hidden && e.key === 'Tab') {
+    e.preventDefault();
+    lightboxCloseBtn.focus();
+    return;
+  }
   if (e.key === 'Escape') {
     if (!lightboxEl.hidden) {
       closeLightbox();
