@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>seven.is-a.dev | Amelia</title>
+  <meta name="description" content="My build notes and private projects: local web tools, a Python Discord bot, and my NixOS laptop config.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1b26'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%233b4261' stroke-width='1.5'/%3E%3Cpath d='M9 10h14l-7.5 13' fill='none' stroke='%237dcfff' stroke-width='2.5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Crect x='20' y='20' width='3.5' height='3.5' fill='%23bb9af7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#/" id="brand-home" aria-label="seven.is-a.dev home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="4" fill="#1f2335" stroke="#3b4261" stroke-width="1.5"/>
+          <path d="M6.5 7.5H17.5L11.5 17" fill="none" stroke="#7dcfff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="15.2" y="15.2" width="2.8" height="2.8" fill="#bb9af7"/>
+        </svg>
+        <span class="brand-name">seven.is-a.dev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#notes" class="nav-link" data-nav="notes">Build notes</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="https://github.com/7op3" class="nav-link nav-external" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://seven.oops.wtf" class="nav-link nav-external" target="_blank" rel="noopener noreferrer">seven.oops.wtf</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <!-- Home View -->
+    <div id="home-view">
+      <section class="intro-band" aria-labelledby="intro-heading">
+        <div class="intro-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow-index">00</span>
+            <span class="eyebrow-label">Amelia / 7op3</span>
+          </div>
+          <h1 id="intro-heading">Hi, I'm Amelia. I write software for my own desk and keep the build notes here.</h1>
+          <p class="intro-lead">
+            When I fix a bug or change how one of my repos is put together, I write down what broke and what replaced it. The three private projects I run every day sit alongside those notes.
+          </p>
+          <p class="intro-secondary">
+            My anime list, music scrobbles, and personal pages live separately at <a href="https://seven.oops.wtf" target="_blank" rel="noopener noreferrer">seven.oops.wtf</a>.
+          </p>
+        </div>
+
+        <aside class="desk-ledger" aria-label="Current setup">
+          <div class="ledger-header">
+            <span class="ledger-title">Desk index</span>
+            <span class="ledger-host">shorthair.local</span>
+          </div>
+          <dl class="ledger-rows">
+            <div class="ledger-row">
+              <dt>Machine</dt>
+              <dd>NixOS 26.05, niri, Quickshell</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Active</dt>
+              <dd>Spine L2D caching in nikke-tracker</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Languages</dt>
+              <dd>JavaScript, Python 3.14, Nix</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Repos</dt>
+              <dd>3 private projects, 6 build notes</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <div class="two-col-layout">
+        <!-- Left Column: Build Notes -->
+        <section id="notes" class="notes-col" aria-labelledby="notes-heading">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">01</span>
+              <h2 id="notes-heading">Build notes</h2>
+            </div>
+            <span class="section-meta" id="notes-count">6 entries</span>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter build notes by project">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="nikke-tracker">nikke-tracker</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="seven">seven</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="shorthair">shorthair</button>
+          </div>
+
+          <ol class="notes-list" id="notes-list"></ol>
+
+          <section class="tooling-block" aria-labelledby="tooling-heading">
+            <div class="section-head section-head-compact">
+              <div class="section-title-group">
+                <span class="section-num">03</span>
+                <h2 id="tooling-heading">Daily tooling</h2>
+              </div>
+              <span class="section-meta">what I actually use</span>
+            </div>
+            <dl class="tooling-list">
+              <div class="tooling-row">
+                <dt>Desktop</dt>
+                <dd>niri, tuigreet, Quickshell, matugen, awww</dd>
+              </div>
+              <div class="tooling-row">
+                <dt>Terminal</dt>
+                <dd>kitty with fish shell and symlinked dotfiles</dd>
+              </div>
+              <div class="tooling-row">
+                <dt>Browser</dt>
+                <dd>Helium, pinned by hand in pkgs/helium.nix</dd>
+              </div>
+              <div class="tooling-row">
+                <dt>Runtimes</dt>
+                <dd>Node 22 with Playwright, Python 3.14 with uv</dd>
+              </div>
+              <div class="tooling-row">
+                <dt>Personal site</dt>
+                <dd>Eleventy on Cloudflare Pages at <a href="https://seven.oops.wtf" target="_blank" rel="noopener noreferrer">seven.oops.wtf</a></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <!-- Right Column: Projects -->
+        <section id="projects" class="projects-col" aria-labelledby="projects-heading">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">02</span>
+              <h2 id="projects-heading">Projects</h2>
+            </div>
+            <span class="section-meta">3 private repos</span>
+          </div>
+
+          <div class="projects-stack">
+            <!-- Project 1: 7op3/nikke-tracker -->
+            <article class="project-card" data-project="nikke-tracker">
+              <div class="project-top">
+                <div class="project-id">
+                  <h3 class="project-name">7op3/nikke-tracker</h3>
+                  <span class="private-pill"><span class="private-dot" aria-hidden="true"></span>Private source</span>
+                </div>
+                <span class="project-stack">Node 22 / vanilla JS / Playwright / MCP</span>
+              </div>
+
+              <button type="button" class="media-frame" id="open-nikke-lightbox" aria-label="Open full-size screenshot of nikke-tracker Overview workspace">
+                <img src="./assets/nikke-tracker-overview.png" alt="Screenshot of my nikke-tracker Overview workspace showing 8 tracked Nikkes, a 5-unit saved squad with Liter, Blanc, Noir, Alice, and Rapi, and campaign checkpoints." width="1280" height="760" loading="eager">
+                <span class="media-caption">
+                  <span>Overview workspace, Tokyo Night</span>
+                  <span class="media-zoom-hint">Inspect full size</span>
+                </span>
+              </button>
+
+              <p class="project-desc">
+                My local-first tracker for NIKKE. A small Node server sends the app to my browser and keeps saves in <code>localStorage</code> under <code>nikke-command-center-v1</code>, with no database or login. It tracks 207 characters, Burst I/II/III squad coverage, campaign bookmarks, Spine L2D portraits, and an optional MCP bridge for Poke.
+              </p>
+
+              <div class="project-foot">
+                <ul class="fact-chips" aria-label="nikke-tracker facts">
+                  <li>5 workspaces</li>
+                  <li>207 catalog units</li>
+                  <li>12 bundled L2D models</li>
+                </ul>
+                <button type="button" class="inline-note-link" data-open-note="spine-l2d-caching">Read L2D note</button>
+              </div>
+            </article>
+
+            <!-- Project 2: 7op3/seven -->
+            <article class="project-card" data-project="seven">
+              <div class="project-top">
+                <div class="project-id">
+                  <h3 class="project-name">7op3/seven</h3>
+                  <span class="private-pill"><span class="private-dot" aria-hidden="true"></span>Private source</span>
+                </div>
+                <span class="project-stack">Python 3.14 / discord.py / SQLite / Jishaku</span>
+              </div>
+
+              <div class="code-panel" aria-label="Excerpt from 7op3/seven utils/views.py">
+                <div class="code-panel-bar">
+                  <span class="code-path">utils/views.py</span>
+                  <span class="code-lang">Components V2 builder</span>
+                </div>
+                <pre><code><span class="tok-kw">def</span> <span class="tok-fn">build_view</span>(
+    *, title: <span class="tok-type">str</span>,
+    image_url: <span class="tok-type">str</span> | <span class="tok-kw">None</span> = <span class="tok-kw">None</span>,
+    accent_colour=<span class="tok-kw">None</span>,
+) -> discord.ui.LayoutView:
+    box = discord.ui.<span class="tok-fn">Container</span>(accent_colour=accent_colour)
+    box.<span class="tok-fn">add_item</span>(discord.ui.<span class="tok-fn">TextDisplay</span>(<span class="tok-str">f"**{title}**"</span>))
+    <span class="tok-kw">if</span> image_url:
+        box.<span class="tok-fn">add_item</span>(discord.ui.<span class="tok-fn">Separator</span>())
+        box.<span class="tok-fn">add_item</span>(discord.ui.<span class="tok-fn">MediaGallery</span>(
+            discord.<span class="tok-fn">MediaGalleryItem</span>(image_url)
+        ))
+    <span class="tok-kw">return</span> discord.ui.<span class="tok-fn">LayoutView</span>().<span class="tok-fn">add_item</span>(box)</code></pre>
+              </div>
+
+              <p class="project-desc">
+                A single-process Discord bot I run for my own server. Every command works with both <code>,</code> and <code>/</code>, replies render through one Components V2 builder, and state lives in three SQLite files (<code>afk.db</code>, <code>settings.db</code>, <code>polls.db</code>). I swap dev and prod tokens from Discord with <code>,boot</code>.
+              </p>
+
+              <div class="project-foot">
+                <ul class="fact-chips" aria-label="seven facts">
+                  <li>3 cogs</li>
+                  <li>3 SQLite stores</li>
+                  <li>Hybrid , and / commands</li>
+                </ul>
+                <button type="button" class="inline-note-link" data-open-note="persistent-discord-polls">Read poll note</button>
+              </div>
+            </article>
+
+            <!-- Project 3: shorthair NixOS -->
+            <article class="project-card" data-project="shorthair">
+              <div class="project-top">
+                <div class="project-id">
+                  <h3 class="project-name">shorthair</h3>
+                  <span class="private-pill"><span class="private-dot" aria-hidden="true"></span>Private source</span>
+                </div>
+                <span class="project-stack">NixOS 26.05 / niri / Quickshell / matugen</span>
+              </div>
+
+              <div class="code-panel" aria-label="Excerpt from shorthair flake.nix">
+                <div class="code-panel-bar">
+                  <span class="code-path">flake.nix</span>
+                  <span class="code-lang">7op3/nixos-config</span>
+                </div>
+                <pre><code>{
+  description = <span class="tok-str">"amelia's shorthair laptop"</span>;
+  inputs.nixpkgs.url =
+    <span class="tok-str">"https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"</span>;
+  inputs.nixcord.url = <span class="tok-str">"github:4evy/nixcord"</span>;
+
+  outputs = { nixpkgs, nixcord, ... }: {
+    nixosConfigurations.<span class="tok-fn">shorthair</span> =
+      nixpkgs.lib.<span class="tok-fn">nixosSystem</span> {
+        system = <span class="tok-str">"x86_64-linux"</span>;
+        modules = [
+          ./configuration.nix
+          nixcord.nixosModules.nixcord
+        ];
+      };
+  };
+}</code></pre>
+              </div>
+
+              <p class="project-desc">
+                The Nix flake for my laptop. Seven modules under <code>modules/</code> handle Intel Ice Lake graphics, <code>niri</code>, <code>tuigreet</code>, Helium, AirPods battery reporting, and a daily pin-freshness timer. Plain dotfiles stay outside Nix and link into <code>~/.config</code> with <code>link-dotfiles.sh</code>.
+              </p>
+
+              <div class="project-foot">
+                <ul class="fact-chips" aria-label="shorthair facts">
+                  <li>7 NixOS modules</li>
+                  <li>5 hand-pinned pkgs</li>
+                  <li>No Home Manager</li>
+                </ul>
+                <button type="button" class="inline-note-link" data-open-note="shorthair-without-home-manager">Read NixOS note</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Full Article Reader View -->
+    <article id="article-view" class="article-view" hidden aria-live="polite">
+      <div class="article-topbar">
+        <button type="button" class="back-btn" id="article-back">
+          <span aria-hidden="true">&larr;</span> All build notes
+        </button>
+        <span class="article-crumb" id="article-crumb"></span>
+      </div>
+
+      <header class="article-header">
+        <div class="article-meta-row" id="article-meta"></div>
+        <h1 class="article-title" id="article-title"></h1>
+        <p class="article-dek" id="article-dek"></p>
+      </header>
+
+      <div class="article-body" id="article-body"></div>
+
+      <nav class="article-pager" aria-label="Adjacent build notes" id="article-pager"></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">seven.is-a.dev</span>
+        <span class="footer-note">Written by Amelia (7op3). Private repos stay private.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-size nikke-tracker screenshot">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-label">7op3/nikke-tracker / Overview workspace</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close screenshot">Close (Esc)</button>
+      </div>
+      <img src="./assets/nikke-tracker-overview.png" alt="Full-size screenshot of my nikke-tracker Overview workspace." width="1280" height="760">
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
