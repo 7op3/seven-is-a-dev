@@ -82,6 +82,11 @@ test('server.mjs serves site assets and rejects path traversal', async () => {
     assert.equal(imgRes.headers.get('content-type'), 'image/png');
     const imgBytes = await imgRes.arrayBuffer();
     assert.ok(imgBytes.byteLength > 100000);
+
+    for (const denied of ['/.git/HEAD', '/server.mjs', '/package.json', '/assets', '/missing']) {
+      const res = await fetch(`${base}${denied}`);
+      assert.equal(res.status, 404, `expected 404 for ${denied}`);
+    }
   } finally {
     child.kill('SIGTERM');
   }
