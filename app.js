@@ -398,15 +398,19 @@ function syncFromHash() {
   showHome(false);
 }
 
+function setFilter(nextFilter) {
+  currentFilter = nextFilter || 'all';
+  filterBtns.forEach((b) => {
+    const active = (b.dataset.filter || 'all') === currentFilter;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+  renderNotesList();
+}
+
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    currentFilter = btn.dataset.filter || 'all';
-    filterBtns.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    renderNotesList();
+    setFilter(btn.dataset.filter || 'all');
   });
 });
 
@@ -431,7 +435,10 @@ document.addEventListener('click', (event) => {
   }
 });
 
-articleBackBtn.addEventListener('click', () => showHome(true));
+articleBackBtn.addEventListener('click', () => {
+  setFilter('all');
+  showHome(true, 'notes');
+});
 
 document.getElementById('brand-home').addEventListener('click', (e) => {
   e.preventDefault();
