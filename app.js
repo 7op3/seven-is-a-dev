@@ -414,6 +414,33 @@ filterBtns.forEach((btn) => {
   });
 });
 
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to execCommand fallback
+    }
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  } finally {
+    textarea.remove();
+  }
+  return ok;
+}
+
 document.addEventListener('click', (event) => {
   const openBtn = event.target.closest('[data-open-note]');
   if (openBtn) {
@@ -424,9 +451,9 @@ document.addEventListener('click', (event) => {
   const copyBtn = event.target.closest('[data-copy-code]');
   if (copyBtn) {
     const codeEl = copyBtn.closest('.article-code')?.querySelector('code');
-    if (codeEl && navigator.clipboard) {
-      navigator.clipboard.writeText(codeEl.textContent || '').then(() => {
-        copyBtn.textContent = 'Copied';
+    if (codeEl) {
+      copyText(codeEl.textContent || '').then((copied) => {
+        copyBtn.textContent = copied ? 'Copied' : 'Copy failed';
         setTimeout(() => {
           copyBtn.textContent = 'Copy';
         }, 1400);
