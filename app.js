@@ -383,6 +383,9 @@ function showHome(pushHash = true, scrollTargetId = null) {
 
 function syncFromHash() {
   const hash = window.location.hash || '';
+  if (hash === '#main-content') {
+    return;
+  }
   if (hash.startsWith('#note/')) {
     const slug = hash.slice('#note/'.length);
     openNote(slug, false);
